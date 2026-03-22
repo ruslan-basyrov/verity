@@ -1,0 +1,13 @@
+website:
+  sidebar:
+    style: "floating"
+    collapsible: true
+
+project:
+  type: website
+  output-dir: _acuity
+
+format:
+  acuity-html:
+    respect-user-color-scheme: true
+  acuity-typst: default
