@@ -2,6 +2,7 @@ website:
   sidebar:
     style: "floating"
     collapsible: true
+    contents: auto
 
 project:
   type: website

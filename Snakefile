@@ -1,11 +1,16 @@
 import os
 import subprocess
+import glob
 
 configfile: "config/config.yaml"
 container: "docker://verity:latest"
 
 IMAGE = "verity:latest"
 DOCKER_RUN = f'docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v "${{PWD}}":/workspace -w /workspace {IMAGE}'
+
+# ---- Report's files --------------------------------------------------------
+QMD_FILES = glob.glob("reports/*.qmd")
+HTML_OUTS = [f.replace("reports/", "reports/_acuity/").replace(".qmd", ".html") for f in QMD_FILES]
 
 rule all:
     input:
