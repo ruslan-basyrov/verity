@@ -5,7 +5,7 @@ configfile: "config/config.yaml"
 container: "docker://verity:latest"
 
 IMAGE = "verity:latest"
-DOCKER_RUN = f'docker run --rm -v "${{PWD}}":/workspace -w /workspace {IMAGE}'
+DOCKER_RUN = f'docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v "${{PWD}}":/workspace -w /workspace {IMAGE}'
 
 rule all:
     input:
